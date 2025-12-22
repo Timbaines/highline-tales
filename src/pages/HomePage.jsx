@@ -1,10 +1,11 @@
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import WeatherCard from '@/components/ui/cards/WeatherCard';
 import ImageCard from '@/components/ui/cards/ImageCard';
 import { Grid } from '@/components/layouts/index.js';
 import Button from '@/components/ui/buttons/Button';
 import InfoCard from '@/components/ui/cards/InfoCard';
-import { activitiesData } from '@/data/activitiesData';
+import { getAllActivities } from '@/services/activitiesService';
 
 /***** MODULE STYLES *****/
 import styles from '@/pages/HomePage.module.css';
@@ -12,6 +13,20 @@ import gridStyles from '@/components/layouts/Grid.module.css';
 
 
 export default function HomePage() {
+    const [activities, setActivities] = useState([]);
+
+    useEffect(() => {
+        async function loadActivities() {
+            try {
+                const data = await getAllActivities();
+                setActivities(data);
+            } catch (error) {
+                console.error('Failed to load activities:', error);
+            }
+        }
+        loadActivities();
+    }, []);
+
     return (
         <>
             <section>
@@ -43,7 +58,7 @@ export default function HomePage() {
                 <Grid variant="homePageGrid">
                     <div className={gridStyles.leftCol}>
                         <div className={styles.homeActivities}>
-                            {activitiesData.map(activity => (
+                            {activities.map(activity => (
                                 <ImageCard
                                     key={activity.id}
                                     item={activity}

@@ -1,4 +1,4 @@
-import { useLocation, useMatch } from 'react-router-dom';
+import { useLocation, useMatch, useLoaderData } from 'react-router-dom';
 import PrimaryNav from '@/components/navigation/PrimaryNav';
 import { getSubpageHeaderContent } from '@/utils/subpageHeaderContent';
 
@@ -8,12 +8,16 @@ import styles from '@/components/SubpageHeader.module.css';
 export default function SubpageHeader() {
     const location = useLocation();
     const match = useMatch('/activities/:slug');
+    const loaderData = useLoaderData();
 
-    // GET SLUG FROM MATCH OBJECT IF USER IS ON AN INDIVIDUAL ACTIVITY PAGE
+    // GET SLUG OR DATA FROM MATCH OBJECT IF USER IS ON AN INDIVIDUAL ACTIVITY PAGE
     const slug = match?.params?.slug;
+    
+    // If we are on an activity post, use the activity data from the loader
+    const dataForHeader = match && loaderData?.activity ? loaderData.activity : slug;
 
     // GET PAGE-SPECIFIC CONTENT VIA UTILITY (decoupled from component)
-    const pageContent = getSubpageHeaderContent(location.pathname, slug);
+    const pageContent = getSubpageHeaderContent(location.pathname, dataForHeader);
 
     // INLINE STYLES FOR DYNAMIC IMAGES AND GRADIENT OVERLAY
     const subHeaderStyle = {

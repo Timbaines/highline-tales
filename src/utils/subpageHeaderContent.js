@@ -37,12 +37,13 @@ export function getSubpageHeaderContent(pathname = '/', slug = '') {
     default:
       // HANDLE ACTIVITY DETAILS PAGE
       if (pathname.startsWith('/activities/') && slug) {
-        const activity = getActivityBySlug(slug);
-        if (activity) {
+        // If we have activity data passed in, use it
+        if (typeof slug === 'object' && slug !== null) {
+          const activity = slug;
           return {
             backgroundImage: activity.image || '/highline-tales-hero-banner.webp',
-            subtitle: `${activity.subtitle}`,
-            title: activity.title,
+            subtitle: activity.subtitle || 'GLACIER NATIONAL PARK',
+            title: activity.title || 'Activity',
             height: defaultHeight,
             minHeight: minHeight,
           };

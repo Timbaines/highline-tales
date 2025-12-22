@@ -51,7 +51,7 @@ export default function ActivityPost() {
                         <div className={styles.mapImage}>
                             <img 
                                 src={mapImageSrc} 
-                                alt={`Map for ${activity.title}`} 
+                                alt={`Map for ${activity.mapImage}`}
                                 loading="lazy"
                             />
                         </div>
@@ -87,7 +87,7 @@ export default function ActivityPost() {
                                 <div className={styles.mapImage}>
                                     <img 
                                         src={mapImageSrc} 
-                                        alt={`Map for ${activity.title}`} 
+                                        alt={`Map for ${activity.mapImage}`}
                                         loading="lazy"
                                     />
                                 </div>

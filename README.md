@@ -15,65 +15,65 @@ HighlineTales is a hiking-themed web application built as part of my JavaScript 
 
 ## Overview
 
-HighlineTales is a React + Vite application that shares trail information, hiking tips, and personal stories for Glacier National Park. It also includes helpful UI like info cards, visitor analytics (via Supabase), and a clean CSS architecture combining global tokens and CSS Modules.
-
+HighlineTales is a React + Vite application that shares trail information, hiking tips, and personal stories for Glacier National Park. It also includes helpful UI like info cards, visitor analytics (via Supabase), and a clean CSS architecture combining global tokens and CSS Modules. Content is dynamically served via Vercel Serverless Functions from a Vercel Postgres database.
 
 ## Features
 
-- Trail and activity pages with images, stats, and details
-- Blog with individual post-pages (data loaders, error elements)
+- Dynamic trail and activity pages fetched from Vercel Postgres
+- Blog with individual post-pages powered by serverless API endpoints
 - Hiking checklist/essentials page
 - Visitor counter backed by Supabase (RPC function increment_page_view)
 - Responsive layout with CSS Modules and global typography/utilities
 - Robust routing with error boundaries
 
-
 ## Tech Stack
 
-- App: React 19, React Router 7 (react-router-dom)
-- Bundler: Vite 7 with @vitejs/plugin-react, alias @ → src
-- Styles: Global CSS (globals.css, typography.css, prose.css, utilities.css) + CSS Modules
-- Data/Backend: Supabase JS v2 client for simple analytics/features
-- Testing: Vitest + Testing Library (jsdom environment)
-- Linting: ESLint 9 (react-hooks, react-refresh) configured via eslint.config.js
-
+- **Frontend**: React 19, React Router 7 (react-router-dom)
+- **Backend/API**: Vercel Serverless Functions (Node.js)
+- **Database**: Vercel Postgres (Powered by Neon)
+- **Bundler**: Vite 7 with @vitejs/plugin-react, alias @ → src
+- **Styles**: Global CSS (globals.css, typography.css, prose.css, utilities.css) + CSS Modules
+- **Analytics**: Supabase JS v2 client for simple analytics/features
+- **Testing**: Vitest + Testing Library (jsdom environment)
+- **Linting**: ESLint 9 (react-hooks, react-refresh) configured via eslint.config.js
 
 ## Architecture at a glance
 
 ```mermaid
-flowchart LR
-  A[index.html] --> B(src/main.jsx)
-  B --> C(App.jsx)
-  C --> D[ThemeProvider]
-  C --> E[GlobalErrorBoundary]
-  C --> F(AppRouter)
-  F -->|/| G[HomePage]
-  F -->|/activities| H[ActivityPage]
-  F -->|/activities/:slug| I[ActivityPost]
-  F -->|/hiking-checklist| J[EssentialsPage]
-  F -->|/blog| K[BlogPage]
-  F -->|/blog/:slug| L[BlogPost]
-  subgraph Services
-    M[activitiesService]
-    N[blogService]
-    O[supabase client]
+flowchart TD
+  subgraph Client
+    A[index.html] --> B(src/main.jsx)
+    B --> C(App.jsx)
+    C --> F(AppRouter)
   end
-  subgraph Styles
-    P[globals.css]
-    Q[typography.css]
-    R[prose.css]
-    S[utilities.css]
+
+  subgraph Frontend Services
+    F --> G[HomePage]
+    F --> H[ActivityPage]
+    F --> K[BlogPage]
+    G & H & K --> M[activitiesService]
+    G & H & K --> N[blogService]
   end
-  E -. catches .-> F
+
+  subgraph Vercel API
+    M --> O[api/activities.js]
+    N --> P[api/blogs.js]
+  end
+
+  subgraph Database
+    O & P --> Q[(Vercel Postgres)]
+    S[Supabase] -. analytics .-> F
+  end
 ```
 Note: 
-- ActivityPost (I) uses the loader `getActivityBySlug`
-- BlogPost (L) uses the loader `getPostBySlug`
-
+- `activitiesService` and `blogService` fetch data from the `/api` serverless endpoints.
+- Content is managed in Vercel Postgres; for schema and management.
 
 ## Project structure
 
 ```
+├─ api/                       # Vercel Serverless Functions
+├─ docs/                      # Technical documentation (e.g., DATABASE.md)
 ├─ index.html
 ├─ vite.config.js
 ├─ eslint.config.js
@@ -82,38 +82,13 @@ Note:
 ├─ package-lock.json
 ├─ README.md
 ├─ public/                    # Static assets served as-is
-├─ dist/                      # Production build output (generated)
-└─ src/
-   ├─ App.jsx
-   ├─ main.jsx
-   ├─ routes/
-   │  └─ AppRouter.jsx        # Central routes + loaders + error elements
-   ├─ layouts/
-   │  └─ MainLayout.jsx
-   ├─ components/
-   │  ├─ navigation/          # Nav bars, menus
-   │  ├─ errors/              # Global error UIs
-   │  ├─ ui/                  # Reusable UI (cards, counter, etc.)
-   │  ├─ blog/                # Blog components/styles
-   │  └─ activities/          # Activity components (posts, errors)
-   ├─ pages/
-   │  ├─ HomePage.jsx(.css)
-   │  ├─ blog/BlogPage.jsx(.css)
-   │  ├─ activities/ActivityPage.jsx(.css)
-   │  └─ essentials/EssentialsPage.jsx(.css)
-   ├─ services/
-   │  ├─ activitiesService.js
-   │  ├─ blogService.js
-   │  └─ supabase/supabase.js
-   ├─ data/                   # Sample/static data sources
-   ├─ utils/                  # Utilities (e.g., subpageHeaderContent.js, parsers)
-   ├─ styles/
-   │  ├─ globals.css
-   │  ├─ typography.css
-   │  ├─ prose.css
-   │  └─ utilities.css
-   ├─ assets/
-   └─ test/setupTests.js      # Vitest setup (jest-dom)
+├─ src/
+│  ├─ AppRouter.jsx           # Central routes + loaders
+│  ├─ services/               # Data fetching logic
+│  ├─ components/             # Reusable UI components
+│  ├─ pages/                  # Page-level components
+│  ├─ data/                   # Static config/fallback data
+│  └─ utils/                  # Utility functions & parsers
 ```
 
 Tip: Import using the @ alias, e.g., import App from '@/App.jsx'.
@@ -143,14 +118,18 @@ Tip: Import using the @ alias, e.g., import App from '@/App.jsx'.
   - npm install
 
 - Environment variables
-  - Create a .env file in the repository root:
-    - VITE_PUBLIC_SUPABASE_URL=your_supabase_url
-    - VITE_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
-  - If you don’t plan to use Supabase locally, you can omit these; Supabase features should be disabled gracefully in development if not configured.
+  - Create a `.env.local` file in the repository root by pulling from Vercel (requires Vercel CLI):
+    - `vercel link`
+    - `vercel env pull .env.local`
+  - This file will contain your `POSTGRES_URL` and other database secrets.
+  - Also ensure your Supabase variables are set if using analytics:
+    - `VITE_PUBLIC_SUPABASE_URL=your_supabase_url`
+    - `VITE_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key`
 
 - Development server
-  - npm run dev
-  - Open http://localhost:5173
+  - **`vercel dev`** (Recommended - runs frontend + API)
+  - `npm run dev` (Frontend only - API calls will fail)
+  - Open http://localhost:3000
 
 
 ## Available scripts

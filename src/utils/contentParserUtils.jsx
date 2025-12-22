@@ -15,9 +15,12 @@ export function parseContent(content) {
     if (!content) return null;
 
     // SPLIT CONTENT INTO SECTIONS BASED ON HEADING OR IMAGE TAGS
+    //In general, the fix is to remove the ambiguity in the repeated part of the regex by ensuring that overlapping alternatives are replaced with a single, unambiguous expression. Here, (?:\s|\r?\n)* is redundant and ambiguous because \s already matches \n (and \r), while \r?\n can also match the same characters in overlapping ways. We can safely replace (?:\s|\r?\n)* with \s*, which covers all whitespace including newlines and carriage returns, while eliminating the internal alternation and nested optional quantifier that cause backtracking.
+
     // SUPPORTS: <br><br>, <br/><br/>, <br /> <br />, AND TWO OR MORE LINES
     const sections = content
-        .split(/\s*(?:<br\s*\/?>(?:\s|\r?\n)*){2,}|(?:\r?\n){2,}/i)
+        // .split(/\s*(?:<br\s*\/?>(?:\s|\r?\n)*){2,}|(?:\r?\n){2,}/i)
+        .split(/\s*(?:<br\s*\/?>\s*){2,}|(?:\r?\n){2,}/i)
         .map(s => (typeof s === 'string' ? s.trim() : s))
         .filter(s => s);
 

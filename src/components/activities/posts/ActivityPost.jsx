@@ -67,7 +67,7 @@ export default function ActivityPost() {
                                 <div className={styles.detailsSection}>
                                     <h3>Details</h3>
                                     <div className={styles.tagContainer}>
-                                        {Array.isArray(activity.tag) && activity.tag.map((tag, index) => (
+                                        {(Array.isArray(activity.tags) ? activity.tags : Array.isArray(activity.tag) ? activity.tag : []).map((tag, index) => (
                                             <span key={index} className={styles.tag}>
                                                 {tag}
                                             </span>

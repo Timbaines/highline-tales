@@ -22,14 +22,14 @@ import ActivityNotFound from '@/components/activities/ActivityError';
 import BlogPostNotFound from '@/components/blog/BlogPostError';
 
 
-const activityLoader = ({ params }) => {
-    const activity = getActivityBySlug(params.slug);
+const activityLoader = async ({ params }) => {
+    const activity = await getActivityBySlug(params.slug);
     if (!activity) throw new Response('Activity not found', { status: 404 });
     return { activity };
     };
 
-const blogPostLoader = ({ params }) => {
-    const post = getPostBySlug(params.slug);
+const blogPostLoader = async ({ params }) => {
+    const post = await getPostBySlug(params.slug);
     if (!post) throw new Response('Blog post not found', { status: 404 });
     return { post };
 };

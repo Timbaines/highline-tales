@@ -1,6 +1,3 @@
-import { getActivityBySlug } from '@/services/activitiesService';
-
-
  // COMPUTE BANNER CONTENT BASED ON ROUTE AND ACTIVITY SLUG
  // RETURN OBJECT WITH BACKGROUND IMAGE, SUBTITLE, TITLE, AND HEIGHT
 

@@ -16,8 +16,8 @@ export default function ActivityPost() {
     // GET DIFFICULTY COLOR
     const difficultyColor = getDifficultyColor(activity.difficulty);
     
-    // MAP IMAGE FALLBACK
-    const mapImageSrc = activity.mapImage;
+    // MAP IMAGE FALLBACK (Database columns are often lowercased)
+    const mapImageSrc = activity.mapimage || activity.mapImage;
 
     useEffect(() => {
         document.title = `${activity.title} - Highline Tales`;
@@ -51,7 +51,7 @@ export default function ActivityPost() {
                         <div className={styles.mapImage}>
                             <img 
                                 src={mapImageSrc} 
-                                alt={`Map for ${activity.mapImage}`}
+                                alt={`Map for ${activity.title}`} 
                                 loading="lazy"
                             />
                         </div>
@@ -87,7 +87,7 @@ export default function ActivityPost() {
                                 <div className={styles.mapImage}>
                                     <img 
                                         src={mapImageSrc} 
-                                        alt={`Map for ${activity.mapImage}`}
+                                        alt={`Map for ${activity.title}`} 
                                         loading="lazy"
                                     />
                                 </div>

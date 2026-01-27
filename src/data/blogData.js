@@ -106,7 +106,7 @@ export const blogData = [
             "After the tour, we exited back through the west side and noticed the crowds had thinned, so we took the opportunity to stop and walk the Trail of the Cedars. In the evening, this popular trail was far less crowded, making it much easier to find parking and enjoy the boardwalk loop in peace. The towering cedar and hemlock trees gave the area a mystical feel, with filtered light streaming through the dense canopy.<br><br>" +
             "For dinner, we kept it simple and satisfying with a stop a t Jammer Joe's Grill and Pizzeria near Lake McDonald, splitting a 16\" pepperoni pizza and a house salad. It was the perfect casual meal to wrap up a day of scenic drives, peaceful trails, and time spent out on the water.<br><br>" +
             "💡 Insider Tip: The Trail of the Cedars is one of the most popular spots on Glacier's west side. If you want a less hectic experience, go later in the day when the tour buses are gone, you'll have a much better chance of finding parking and enjoying the trail without the crowds.<br><br>" ,
-        image: "/blog-post-day-1.webp",
+        image: "/blog/highlinetales-day5-st-marys-boat-tour.webp",
         tags: ["Planning", "Trips", "Glacier"]
     },
     {

@@ -125,7 +125,7 @@ export const blogData = [
             "Afterward, we wandered around downtown Whitefish and came across a lively local hangout, Thirty-Eight Whitefish. The atmosphere was buzzing with outdoor live music, food trucks, a bar, and lawn games like cornhole scattered around. The stage itself was unforgettable: a gutted Airstream camper converted into a music stage. That night's musician, Todd and the Drum, was a one-man powerhouse that sang, played guitar while using his legs to keep rhythm on the drums all at once. The mix of small-town charm, creative energy, and live music made it the perfect way to end the evening.<br><br>" +
             "[img src=\"/card-bg.png\" alt=\"Highline Trail\" caption=\"Caption\" size=\"full\"]<br><br>" +
             "💡 Insider Tip: If you're in Whitefish during the summer, check community event boards or Facebook groups-places like Thirty-Eight Whitefish often host pop-up concerts, food trucks, or art nights that aren't heavily advertised to tourists. It's one of the best ways to experience the town like a local.<br><br>" ,
-        image: "/blog-post-day-1.webp",
+        image: "/blog/highlinetales-day6-red-jammer-bus-tour.webp",
         tags: ["Planning", "Trips", "Glacier"]
     },
     {
